@@ -1,2 +1,0 @@
-# NhanNguyenChucTet
-ChucTet2027
