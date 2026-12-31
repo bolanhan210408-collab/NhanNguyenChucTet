@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2027 - Thiệp Tết Từ Nguyễn Thanh Nhân</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts supporting Vietnamese diacritics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Theme Variables */
+        :root {
+            --bg-dark: #260406;
+            --bg-mid: #52090e;
+            --tet-red: #b71c1c;
+            --tet-red-light: #d32f2f;
+            --tet-gold: #ffd700;
+            --tet-amber: #ffb300;
+            --ivory: #fff8e7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: radial-gradient(circle at top center, #6e0d14 0%, #3d060a 45%, #1c0204 100%);
+            background-attachment: fixed;
+            color: var(--ivory);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .font-festive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-serif-tet {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Gold Shimmer Text */
+        .text-gold-shimmer {
+            background: linear-gradient(90deg, #ffb300 0%, #fff3a1 25%, #ffd700 50%, #ff9800 75%, #ffe57f 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 3.5s linear infinite;
+            filter: drop-shadow(0 2px 10px rgba(255, 215, 0, 0.35));
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Fireworks & Blossoms Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Falling Blossoms Container */
+        #blossomsContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -30px;
+            opacity: 0.85;
+            animation: fall linear infinite;
+            will-change: transform;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-30px) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(80px);
+                opacity: 0;
+            }
+        }
+
+        /* Hanging Lanterns */
+        .lantern-wrapper {
+            position: fixed;
+            top: 0;
+            z-index: 3;
+            pointer-events: none;
+            transform-origin: top center;
+            animation: sway 4s ease-in-out infinite alternate;
+        }
+
+        .lantern-wrapper.right {
+            animation-delay: -2s;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(-4deg); }
+            100% { transform: rotate(4deg); }
+        }
+
+        /* Ornate Tet Card Styling */
+        .tet-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(138, 17, 25, 0.92), rgba(79, 8, 12, 0.95));
+            border: 2px solid rgba(255, 215, 0, 0.65);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(255, 193, 7, 0.12);
+            backdrop-filter: blur(10px);
+        }
+
+        .tet-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        /* Theme Variants for Custom Card */
+        .theme-red {
+            background: linear-gradient(145deg, #8e0e16, #520509);
+            border-color: #ffd700;
+            color: #fff8e7;
+        }
+        .theme-gold {
+            background: linear-gradient(145deg, #6b4706, #3d2602);
+            border-color: #ffe082;
+            color: #fff8e1;
+        }
+        .theme-pink {
+            background: linear-gradient(145deg, #881b44, #4a0b24);
+            border-color: #ffc1d3;
+            color: #fff5f8;
+        }
+
+        /* Ornate Corner SVGs */
+        .corner-ornament {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .corner-tl { top: 6px; left: 6px; }
+        .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+        .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+        .corner-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+        /* Countdown Box */
+        .countdown-box {
+            background: linear-gradient(180deg, rgba(160, 20, 28, 0.9) 0%, rgba(92, 9, 14, 0.95) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.7);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 15px rgba(255, 215, 0, 0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        .num-pulse {
+            animation: numPop 0.35s ease;
+        }
+        @keyframes numPop {
+            0% { transform: scale(1.15); color: #fff; }
+            100% { transform: scale(1); }
+        }
+
+        /* Glassmorphic Welcome Modal */
+        .glass-modal {
+            background: rgba(64, 6, 10, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 215, 0, 0.6);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(255, 215, 0, 0.1);
+        }
+
+        /* Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ff9800 100%);
+            color: #4a0404;
+            font-weight: 700;
+            box-shadow: 0 4px 18px rgba(255, 193, 7, 0.4);
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+            filter: brightness(1.06);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* Vinyl spin animation for music player */
+        .spin-slow {
+            animation: spin 4s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-400 selection:text-red-950">
+
+    <!-- Full-screen Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Falling Blossoms (Hoa Mai & Hoa Đào) -->
+    <div id="blossomsContainer"></div>
+
+    <!-- Decorative Hanging Lanterns (Desktop & Tablet) -->
+    <div class="lantern-wrapper left-4 md:left-10 hidden sm:block">
+        <svg width="70" height="150" viewBox="0 0 70 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="35" y1="0" x2="35" y2="32" stroke="#ffd700" stroke-width="2"/>
+            <rect x="23" y="30" width="24" height="6" rx="2" fill="#ffd700"/>
+            <ellipse cx="35" cy="68" rx="28" ry="34" fill="url(#lanternGrad)" stroke="#ffd700" stroke-width="1.5"/>
+            <ellipse cx="35" cy="68" rx="14" ry="34" stroke="#ffb300" stroke-width="1" stroke-opacity="0.6"/>
+            <text x="35" y="75" text-anchor="middle" fill="#ffd700" font-size="18" font-family="'Playfair Display', serif" font-weight="bold">Tết</text>
+            <rect x="23" y="99" width="24" height="6" rx="2" fill="#ffd700"/>
+            <line x1="35" y1="105" x2="35" y2="142" stroke="#ff3d00" stroke-width="4" stroke-linecap="round"/>
+            <line x1="30" y1="105" x2="28" y2="136" stroke="#ffd700" stroke-width="1.5"/>
+            <line x1="40" y1="105" x2="42" y2="136" stroke="#ffd700" stroke-width="1.5"/>
+            <defs>
+                <radialGradient id="lanternGrad" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#ff5252"/>
+                    <stop offset="70%" stop-color="#b71c1c"/>
+                    <stop offset="100%" stop-color="#6e0d14"/>
+                </radialGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <div class="lantern-wrapper right right-4 md:right-10 hidden sm:block">
+        <svg width="70" height="150" viewBox="0 0 70 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="35" y1="0" x2="35" y2="32" stroke="#ffd700" stroke-width="2"/>
+            <rect x="23" y="30" width="24" height="6" rx="2" fill="#ffd700"/>
+            <ellipse cx="35" cy="68" rx="28" ry="34" fill="url(#lanternGrad2)" stroke="#ffd700" stroke-width="1.5"/>
+            <ellipse cx="35" cy="68" rx="14" ry="34" stroke="#ffb300" stroke-width="1" stroke-opacity="0.6"/>
+            <text x="35" y="75" text-anchor="middle" fill="#ffd700" font-size="18" font-family="'Playfair Display', serif" font-weight="bold">2027</text>
+            <rect x="23" y="99" width="24" height="6" rx="2" fill="#ffd700"/>
+            <line x1="35" y1="105" x2="35" y2="142" stroke="#ff3d00" stroke-width="4" stroke-linecap="round"/>
+            <line x1="30" y1="105" x2="28" y2="136" stroke="#ffd700" stroke-width="1.5"/>
+            <line x1="40" y1="105" x2="42" y2="136" stroke="#ffd700" stroke-width="1.5"/>
+            <defs>
+                <radialGradient id="lanternGrad2" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#ff5252"/>
+                    <stop offset="70%" stop-color="#b71c1c"/>
+                    <stop offset="100%" stop-color="#6e0d14"/>
+                </radialGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Welcome Name Entry Modal -->
+    <div id="welcomeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity duration-500">
+        <div class="glass-modal rounded-3xl p-7 sm:p-10 max-w-md w-full text-center relative overflow-hidden">
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-500/20 border border-yellow-400/50 text-yellow-300 text-xs font-semibold tracking-wider uppercase mb-4">
+                <i class="fa-solid fa-sparkles"></i> Chúc Mừng Năm Mới 1/1/2027
+            </div>
+
+            <h2 class="font-festive text-4xl sm:text-5xl text-gold-shimmer mb-2">Xuân Mới An Khang</h2>
+            <p class="text-amber-100/90 text-sm sm:text-base mb-6 leading-relaxed">
+                Nhập Tên Của Bạn Để Mở Thiệp Chúc Mừng Năm Mới 2027 Từ <span class="font-semibold text-yellow-300">Nguyễn Thanh Nhân</span>
+            </p>
+
+            <form id="welcomeForm" class="space-y-4">
+                <div class="relative">
+                    <i class="fa-solid fa-user text-yellow-400/80 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="visitorNameInput" 
+                        placeholder="Ví dụ : Nguyễn Thanh Nhân..." 
+                        maxlength="40"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-red-950/70 border border-yellow-400/50 text-amber-50 placeholder-amber-200/40 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent text-base transition"
+                        required
+                    >
+                </div>
+
+                <label class="flex items-center justify-center gap-2 text-xs text-amber-100/80 cursor-pointer select-none">
+                    <input type="checkbox" id="autoPlayMusicCheck" checked class="w-4 h-4 accent-yellow-400 rounded">
+                    <span>Tự Động Phát Nhạc Tết Remix 2027</span>
+                </label>
+
+                <button type="submit" class="btn-gold w-full py-3.5 px-6 rounded-2xl text-base flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>Mở Thiệp & Đón Giao Thừa 2027</span>
+                </button>
+            </form>
+
+            <p class="text-[11px] text-amber-200/55 mt-5">
+                <i class="fa-solid fa-hand-pointer mr-1"></i> Mẹo : Khi Bạn Chạm Vào Bất Kỳ Đâu Trên Màn Hình Để Bắn Pháo Hoa!
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-28">
+
+        <!-- Header Hero -->
+        <header class="text-center mb-10 sm:mb-12 pt-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-950/70 border border-yellow-400/40 text-yellow-300 text-xs sm:text-sm font-medium mb-4 shadow-lg">
+                <span>🧧</span> Chào Đón Năm Mới Dương Lịch 01/01/2027 <span>🎆</span>
+            </div>
+            <h1 class="font-festive text-5xl sm:text-6xl md:text-7xl text-gold-shimmer leading-tight mb-3">
+                Chúc Mừng Năm Mới 2027
+            </h1>
+            <p class="text-amber-100/90 text-sm sm:text-base max-w-2xl mx-auto font-light">
+                Chạm Vào Bất Kỳ Khoảng Trống Nào Trên Màn Hình Để Tự Tay Bắn Những Chùm Pháo Hoa
+            </p>
+        </header>
+
+        <!-- Section 1: Real-time Countdown to 1/1/2027 -->
+        <section class="mb-12 sm:mb-16">
+            <div id="countdownWrapper" class="text-center">
+                <h2 class="font-serif-tet text-xl sm:text-2xl text-yellow-300 mb-5 flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-clock"></i>
+                    Đếm Ngược Đến Giao Thừa 01/01/2027
+                </h2>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+                    <div class="countdown-box rounded-2xl p-3 sm:p-5">
+                        <div id="cd-days" class="text-3xl sm:text-5xl font-bold text-gold-shimmer tabular-nums">00</div>
+                        <div class="text-[11px] sm:text-sm uppercase tracking-wider text-amber-200/80 mt-1">Ngày</div>
+                    </div>
+                    <div class="countdown-box rounded-2xl p-3 sm:p-5">
+                        <div id="cd-hours" class="text-3xl sm:text-5xl font-bold text-gold-shimmer tabular-nums">00</div>
+                        <div class="text-[11px] sm:text-sm uppercase tracking-wider text-amber-200/80 mt-1">Giờ</div>
+                    </div>
+                    <div class="countdown-box rounded-2xl p-3 sm:p-5">
+                        <div id="cd-minutes" class="text-3xl sm:text-5xl font-bold text-gold-shimmer tabular-nums">00</div>
+                        <div class="text-[11px] sm:text-sm uppercase tracking-wider text-amber-200/80 mt-1">Phút</div>
+                    </div>
+                    <div class="countdown-box rounded-2xl p-3 sm:p-5">
+                        <div id="cd-seconds" class="text-3xl sm:text-5xl font-bold text-gold-shimmer tabular-nums">00</div>
+                        <div class="text-[11px] sm:text-sm uppercase tracking-wider text-amber-200/80 mt-1">Giây</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Celebratory Banner (Shown when countdown reaches 0) -->
+            <div id="newYearBanner" class="hidden tet-card rounded-3xl p-6 sm:p-8 text-center max-w-2xl mx-auto border-2 border-yellow-400">
+                <div class="text-4xl mb-2">🎉🥂🎊</div>
+                <h2 class="font-serif-tet text-2xl sm:text-4xl text-gold-shimmer font-bold mb-2">
+                    CHÚC MỪNG NĂM MỚI 2027 - VẠN SỰ NHƯ Ý!
+                </h2>
+                <p class="text-amber-100 text-sm sm:text-base">
+                    Khoảnh Khắc Giao Thừa Thiêng Liêng Đã Điểm! Chúc Bạn Và Gia Đình Cùng Những Người Thân Yêu Một Năm Mới Rực Rỡ Thành Công Và Ngập Tràn Hạnh Phúc.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Personalized Greeting Card from Nguyễn Thanh Nhân -->
+        <section id="personalCardSection" class="mb-14 sm:mb-20">
+            <div class="tet-card rounded-3xl p-7 sm:p-12 max-w-3xl mx-auto text-center">
+                <!-- Ornate SVG Corners -->
+                <svg class="corner-ornament corner-tl" viewBox="0 0 40 40" fill="none"><path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="#ffd700" stroke-width="2"/><path d="M8 32V12C8 9.79 9.79 8 12 8H32" stroke="#ffb300" stroke-width="1"/><circle cx="10" cy="10" r="3" fill="#ffd700"/></svg>
+                <svg class="corner-ornament corner-tr" viewBox="0 0 40 40" fill="none"><path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="#ffd700" stroke-width="2"/><path d="M8 32V12C8 9.79 9.79 8 12 8H32" stroke="#ffb300" stroke-width="1"/><circle cx="10" cy="10" r="3" fill="#ffd700"/></svg>
+                <svg class="corner-ornament corner-bl" viewBox="0 0 40 40" fill="none"><path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="#ffd700" stroke-width="2"/><path d="M8 32V12C8 9.79 9.79 8 12 8H32" stroke="#ffb300" stroke-width="1"/><circle cx="10" cy="10" r="3" fill="#ffd700"/></svg>
+                <svg class="corner-ornament corner-br" viewBox="0 0 40 40" fill="none"><path d="M2 38V10C2 5.58 5.58 2 10 2H38" stroke="#ffd700" stroke-width="2"/><path d="M8 32V12C8 9.79 9.79 8 12 8H32" stroke="#ffb300" stroke-width="1"/><circle cx="10" cy="10" r="3" fill="#ffd700"/></svg>
+
+                <div class="text-yellow-400 text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold mb-3">
+                    Thiệp Chúc Tết 2027
+                </div>
+
+                <h2 class="font-serif-tet text-3xl sm:text-4xl text-gold-shimmer mb-6">
+                    Kính Gửi : <span id="cardRecipientName" class="underline decoration-yellow-400/50 underline-offset-8">Quý Bạn</span>
+                </h2>
+
+                <div class="max-w-xl mx-auto space-y-4 text-amber-50/95 text-base sm:text-lg leading-relaxed font-light italic">
+                    <p>
+                        Nhân Dịp Chào Đón Năm Mới <strong class="text-yellow-300 font-semibold">01/01/2027</strong>, Xin Gửi Đến Bạn Và Gia Đình Lời Chúc Tốt Đẹp Và Chân Thành Nhất.
+                    </p>
+                    <p>
+                        Chúc Bạn Một Năm Mới <strong class="text-yellow-300 font-semibold">An Khang Thịnh Vượng</strong>, <strong class="text-yellow-300 font-semibold">Vạn Sự Như Ý</strong>, <strong class="text-yellow-300 font-semibold">Sức Khỏe Dồi Dào</strong> Và <strong class="text-yellow-300 font-semibold">Tài Lộc Đầy Nhà</strong>. Mọi Dự Định Đều Hanh Thông, Mỗi Ngày Trôi Qua Đều Rạng Rỡ Niềm Vui Và Bình An!
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-yellow-400/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button id="editNameBtn" class="text-xs sm:text-sm text-amber-200 hover:text-yellow-300 border border-yellow-400/40 hover:border-yellow-300 px-4 py-2 rounded-full transition flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i> Chỉnh Sửa Tên
+                    </button>
+
+                    <div class="text-center sm:text-right">
+                        <div class="text-xs uppercase tracking-widest text-amber-200/75">Người Gửi</div>
+                        <div id="cardSenderName" class="font-festive text-3xl sm:text-4xl text-yellow-300 mt-0.5">
+                            Nguyễn Thanh Nhân
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Create & Share Custom Greeting Card -->
+        <section id="createCardSection" class="mb-10">
+            <div class="text-center mb-8">
+                <span class="inline-block px-4 py-1 rounded-full bg-yellow-500/15 border border-yellow-400/40 text-yellow-300 text-xs font-semibold uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Tự Thiết Kế
+                </span>
+                <h2 class="font-serif-tet text-2xl sm:text-4xl text-gold-shimmer">
+                    Tạo Thiệp Chúc Gửi Người Khác
+                </h2>
+                <p class="text-amber-100/80 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+                    Tạo tấm thiệp mang dấu ấn riêng của bạn, tải về dạng ảnh PNG để gửi qua Zalo/Messenger hoặc tạo đường link chia sẻ trực tiếp!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <!-- Left: Form Controls -->
+                <div class="lg:col-span-5 glass-modal rounded-3xl p-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-yellow-300 uppercase tracking-wider mb-1.5">Tên Người Nhận</label>
+                        <input type="text" id="customTo" value="Gia đình thân yêu" maxlength="40" class="w-full px-4 py-2.5 rounded-xl bg-red-950/70 border border-yellow-400/40 text-amber-50 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-yellow-300 uppercase tracking-wider mb-1.5">Tên Người Gửi</label>
+                        <input type="text" id="customFrom" value="Nguyễn Thanh Nhân" maxlength="40" class="w-full px-4 py-2.5 rounded-xl bg-red-950/70 border border-yellow-400/40 text-amber-50 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold text-yellow-300 uppercase tracking-wider">Lời Chúc Riêng</label>
+                        </div>
+                        <!-- Quick Preset Buttons -->
+                        <div class="flex flex-wrap gap-1.5 mb-2">
+                            <button type="button" data-preset="family" class="preset-btn text-[11px] px-2.5 py-1 rounded-full bg-red-900/80 border border-yellow-400/40 text-amber-100 hover:bg-yellow-500 hover:text-red-950 transition">Gia Đình</button>
+                            <button type="button" data-preset="friends" class="preset-btn text-[11px] px-2.5 py-1 rounded-full bg-red-900/80 border border-yellow-400/40 text-amber-100 hover:bg-yellow-500 hover:text-red-950 transition">Bạn Bè</button>
+                            <button type="button" data-preset="colleagues" class="preset-btn text-[11px] px-2.5 py-1 rounded-full bg-red-900/80 border border-yellow-400/40 text-amber-100 hover:bg-yellow-500 hover:text-red-950 transition">Đồng Nghiệp</button>
+                            <button type="button" data-preset="lover" class="preset-btn text-[11px] px-2.5 py-1 rounded-full bg-red-900/80 border border-yellow-400/40 text-amber-100 hover:bg-yellow-500 hover:text-red-950 transition">Người Thương</button>
+                        </div>
+                        <textarea id="customMsg" rows="4" maxlength="260" class="w-full px-4 py-2.5 rounded-xl bg-red-950/70 border border-yellow-400/40 text-amber-50 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm resize-none">Chúc Mừng Năm Mới 2027! Kính Chúc Gia Đình Một Năm Mới Sức Khỏe Dồi Dào, An Khang Thịnh Vượng, Vạn Sự Như Ý Và Luôn Ngập Tràn Tiếng Cười Hạnh Phúc.</textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-yellow-300 uppercase tracking-wider mb-2">Chủ Đề Màu Sắc</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-theme="red" class="theme-btn ring-2 ring-yellow-400 py-2 px-2 rounded-xl bg-gradient-to-br from-red-800 to-red-950 border border-yellow-400/60 text-xs font-medium text-amber-100">Đỏ Truyền Thống</button>
+                            <button type="button" data-theme="gold" class="theme-btn py-2 px-2 rounded-xl bg-gradient-to-br from-amber-700 to-yellow-950 border border-yellow-300/40 text-xs font-medium text-amber-100">Vàng Hoàng Gia</button>
+                            <button type="button" data-theme="pink" class="theme-btn py-2 px-2 rounded-xl bg-gradient-to-br from-pink-800 to-rose-950 border border-pink-300/40 text-xs font-medium text-pink-100">Hồng Hoa Đào</button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button id="downloadCardBtn" type="button" class="btn-gold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 sm:col-span-2">
+                            <i class="fa-solid fa-download"></i> Tải Ảnh Thiệp (PNG)
+                        </button>
+                        <button id="copyTextBtn" type="button" class="py-2.5 px-3 rounded-xl bg-red-900/80 hover:bg-red-800 border border-yellow-400/50 text-amber-100 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Sao Chép Lời Chúc
+                        </button>
+                        <button id="shareLinkBtn" type="button" class="py-2.5 px-3 rounded-xl bg-red-900/80 hover:bg-red-800 border border-yellow-400/50 text-amber-100 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-link"></i> Tạo Link Chia Sẻ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Live Preview Card -->
+                <div class="lg:col-span-7 flex flex-col items-center">
+                    <div id="previewCard" class="theme-red relative w-full rounded-3xl p-8 sm:p-10 border-2 shadow-2xl text-center transition-all duration-300 min-h-[360px] flex flex-col justify-between">
+                        <!-- Inner Decorative Frame -->
+                        <div class="absolute inset-2.5 border border-current opacity-30 rounded-2xl pointer-events-none"></div>
+
+                        <div class="relative z-10">
+                            <div class="text-xs tracking-[0.25em] uppercase text-yellow-300/90 font-semibold mb-2">
+                                ✦ Chúc Mừng Năm Mới 2027 ✦
+                            </div>
+                            <h3 class="font-serif-tet text-2xl sm:text-3xl text-yellow-300 mb-5">
+                                Kính Gửi : <span id="previewTo">Gia Đình Thân Yêu</span>
+                            </h3>
+                        </div>
+
+                        <p id="previewMsg" class="relative z-10 text-base sm:text-lg leading-relaxed italic font-light max-w-lg mx-auto my-4">
+                            Chúc Mừng Năm Mới 2027! Kính Chúc Gia Đình Một Năm Mới Sức Khỏe Dồi Dào, An Khang Thịnh Vượng, Vạn Sự Như Ý Và Luôn Ngập Tràn Tiếng Cười Hạnh Phúc.
+                        </p>
+
+                        <div class="relative z-10 mt-6 pt-4 border-t border-yellow-300/30 flex items-center justify-between">
+                            <div class="text-xs opacity-75">01 / 01 / 2027</div>
+                            <div class="text-right">
+                                <div class="text-[11px] uppercase tracking-widest opacity-75">Người Gửi</div>
+                                <div id="previewFrom" class="font-festive text-2xl sm:text-3xl text-yellow-300">Nguyễn Thanh Nhân</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hidden canvas used to render PNG download -->
+                    <canvas id="exportCanvas" width="1200" height="720" class="hidden"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-xs text-amber-200/50 pt-8 border-t border-yellow-400/15">
+            <p>Chúc Mừng Năm Mới 2027 • Thiết Kế Web & Gửi Tặng Bởi <span class="text-yellow-300/80">Nguyễn Thanh Nhân</span></p>
+        </footer>
+    </main>
+
+    <!-- Floating Festive Audio Player Pill -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+        <!-- Expandable TikTok MP3 Loader -->
+        <div id="audioUploadPanel" class="hidden glass-modal rounded-2xl p-3.5 text-xs max-w-[260px] shadow-2xl">
+            <div class="text-yellow-300 font-semibold mb-1">Dùng Nhạc TikTok Từ Máy</div>
+            <p class="text-amber-100/75 text-[11px] mb-2 leading-snug">
+                Đang Phát Nhạc Tết Remix Tổng Hợp Sẵn. Bạn Có Thể Chọn File MP3 Nhạc Tết TikTok Đã Tải Về Máy Để Phát Thay Thế :
+            </p>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-yellow-400 text-red-950 font-semibold hover:bg-yellow-300 transition w-full justify-center">
+                <i class="fa-solid fa-music"></i> Chọn File MP3
+                <input type="file" id="customAudioInput" accept="audio/*" class="hidden">
+            </label>
+        </div>
+
+        <!-- Main Pill -->
+        <div class="flex items-center gap-2.5 bg-red-950/90 border border-yellow-400/70 backdrop-blur-md rounded-full pl-2 pr-3 py-2 shadow-2xl">
+            <button id="toggleMusicBtn" type="button" class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 text-red-950 flex items-center justify-center shadow hover:scale-105 transition" title="Phát / Tạm dừng nhạc">
+                <i id="musicIcon" class="fa-solid fa-play ml-0.5"></i>
+            </button>
+            <div class="pr-1">
+                <div id="trackLabel" class="text-xs font-semibold text-yellow-300 leading-tight max-w-[140px] truncate">Nhạc Tết Remix 2027</div>
+                <div id="trackStatus" class="text-[10px] text-amber-200/70">Đang tạm dừng</div>
+            </div>
+            <button id="toggleUploadPanelBtn" type="button" class="w-7 h-7 rounded-full hover:bg-yellow-400/20 text-yellow-300 flex items-center justify-center transition" title="Đổi nhạc MP3 TikTok">
+                <i class="fa-solid fa-ellipsis-vertical text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-20 opacity-0 z-[60] pointer-events-none">
+        <div class="px-5 py-2.5 rounded-full bg-yellow-400 text-red-950 font-semibold text-sm shadow-2xl flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="toastText">Đã sao chép!</span>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        /* =========================================================
+           1. UTILITIES & TOAST
+           ========================================================= */
+        const toastEl = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        let toastTimer = null;
+
+        function showToast(msg) {
+            toastText.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2600);
+        }
+
+        function copyToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã Sao Chép Thành Công!');
+            } catch (err) {
+                showToast('Không Thể Sao Chép Tự Động');
+            }
+            document.body.removeChild(temp);
+        }
+
+        /* =========================================================
+           2. FALLING BLOSSOMS (Hoa Mai & Hoa Đào)
+           ========================================================= */
+        function createBlossoms() {
+            const container = document.getElementById('blossomsContainer');
+            const count = window.innerWidth < 640 ? 14 : 24;
+            for (let i = 0; i < count; i++) {
+                const isMai = Math.random() > 0.4;
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = 10 + Math.random() * 14;
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (7 + Math.random() * 8) + 's';
+                petal.style.animationDelay = (-Math.random() * 10) + 's';
+                petal.innerHTML = isMai
+                    ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#ffd700"><circle cx="12" cy="6" r="4.5"/><circle cx="18" cy="10.5" r="4.5"/><circle cx="15.5" cy="17.5" r="4.5"/><circle cx="8.5" cy="17.5" r="4.5"/><circle cx="6" cy="10.5" r="4.5"/><circle cx="12" cy="12" r="2.5" fill="#e65100"/></svg>`
+                    : `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#ff9ebb"><circle cx="12" cy="6" r="4.5"/><circle cx="18" cy="10.5" r="4.5"/><circle cx="15.5" cy="17.5" r="4.5"/><circle cx="8.5" cy="17.5" r="4.5"/><circle cx="6" cy="10.5" r="4.5"/><circle cx="12" cy="12" r="2.5" fill="#c2185b"/></svg>`;
+                container.appendChild(petal);
+            }
+        }
+        createBlossoms();
+
+        /* =========================================================
+           3. FULL-SCREEN INTERACTIVE FIREWORKS CANVAS
+           ========================================================= */
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let cw = window.innerWidth;
+        let ch = window.innerHeight;
+
+        function resizeFireworks() {
+            cw = window.innerWidth;
+            ch = window.innerHeight;
+            fwCanvas.width = cw;
+            fwCanvas.height = ch;
+        }
+        resizeFireworks();
+        window.addEventListener('resize', resizeFireworks);
+
+        const fireworks = [];
+        const particles = [];
+        const palette = [
+            '#ffd700', '#ffb300', '#ff5252', '#ff1744',
+            '#00e676', '#18ffff', '#ea80fc', '#ffffff', '#ff9100'
+        ];
+
+        class Firework {
+            constructor(sx, sy, tx, ty) {
+                this.x = sx;
+                this.y = sy;
+                this.tx = tx;
+                this.ty = ty;
+                this.speed = 6 + Math.random() * 4;
+                const angle = Math.atan2(ty - sy, tx - sx);
+                this.vx = Math.cos(angle) * this.speed;
+                this.vy = Math.sin(angle) * this.speed;
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.trail = [];
+                this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
+                this.traveled = 0;
+            }
+            update(index) {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 6) this.trail.shift();
+
+                this.x += this.vx;
+                this.y += this.vy;
+                this.traveled += this.speed;
+
+                if (this.traveled >= this.distanceToTarget) {
+                    explode(this.tx, this.ty, this.color);
+                    fireworks.splice(index, 1);
+                }
+            }
+            draw() {
+                fwCtx.beginPath();
+                if (this.trail.length > 0) {
+                    fwCtx.moveTo(this.trail[0].x, this.trail[0].y);
+                    fwCtx.lineTo(this.x, this.y);
+                }
+                fwCtx.strokeStyle = this.color;
+                fwCtx.lineWidth = 2.5;
+                fwCtx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color, speedMult = 1) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = (1.5 + Math.random() * 5.2) * speedMult;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.gravity = 0.085;
+                this.friction = 0.965;
+                this.alpha = 1;
+                this.decay = 0.012 + Math.random() * 0.018;
+                this.size = 1.8 + Math.random() * 2.2;
+                this.trail = [];
+            }
+            update(index) {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 4) this.trail.shift();
+
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+
+                if (this.alpha <= 0) {
+                    particles.splice(index, 1);
+                }
+            }
+            draw() {
+                fwCtx.save();
+                fwCtx.globalAlpha = Math.max(0, this.alpha);
+                fwCtx.beginPath();
+                if (this.trail.length > 0) {
+                    fwCtx.moveTo(this.trail[0].x, this.trail[0].y);
+                    fwCtx.lineTo(this.x, this.y);
+                }
+                fwCtx.strokeStyle = this.color;
+                fwCtx.lineWidth = this.size;
+                fwCtx.stroke();
+
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, this.size * 0.8, 0, Math.PI * 2);
+                fwCtx.fillStyle = '#fff';
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+        }
+
+        function explode(x, y, baseColor, count = 55) {
+            const secondColor = palette[Math.floor(Math.random() * palette.length)];
+            for (let i = 0; i < count; i++) {
+                const c = i % 3 === 0 ? secondColor : baseColor;
+                particles.push(new Particle(x, y, c, i % 5 === 0 ? 1.25 : 1));
+            }
+        }
+
+        function launchRandomFirework() {
+            const sx = cw * 0.15 + Math.random() * cw * 0.7;
+            const sy = ch;
+            const tx = cw * 0.1 + Math.random() * cw * 0.8;
+            const ty = ch * 0.1 + Math.random() * ch * 0.42;
+            fireworks.push(new Firework(sx, sy, tx, ty));
+        }
+
+        function triggerCelebrationBurst() {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    explode(
+                        cw * (0.2 + Math.random() * 0.6),
+                        ch * (0.18 + Math.random() * 0.3),
+                        palette[Math.floor(Math.random() * palette.length)],
+                        75
+                    );
+                }, i * 220);
+            }
+        }
+
+        // Click / Tap anywhere (except form inputs & buttons) to shoot fireworks right at cursor
+        document.addEventListener('pointerdown', (e) => {
+            const interactive = e.target.closest('button, input, textarea, select, label, a');
+            if (interactive) return;
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            explode(e.clientX, e.clientY, color, 65);
+        });
+
+        let lastAutoLaunch = 0;
+        function animateFireworks(timestamp) {
+            fwCtx.globalCompositeOperation = 'destination-out';
+            fwCtx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+            fwCtx.fillRect(0, 0, cw, ch);
+            fwCtx.globalCompositeOperation = 'lighter';
+
+            if (timestamp - lastAutoLaunch > 1300 + Math.random() * 1400) {
+                launchRandomFirework();
+                lastAutoLaunch = timestamp;
+            }
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update(i);
+                if (fireworks[i]) fireworks[i].draw();
+            }
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update(i);
+                if (particles[i]) particles[i].draw();
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        window.onload = function() {
+            requestAnimationFrame(animateFireworks);
+        };
+
+        /* =========================================================
+           4. REAL-TIME COUNTDOWN TO 1/1/2027
+           ========================================================= */
+        const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+        const cdDays = document.getElementById('cd-days');
+        const cdHours = document.getElementById('cd-hours');
+        const cdMinutes = document.getElementById('cd-minutes');
+        const cdSeconds = document.getElementById('cd-seconds');
+        const countdownWrapper = document.getElementById('countdownWrapper');
+        const newYearBanner = document.getElementById('newYearBanner');
+        let celebrated = false;
+
+        function setVal(el, val) {
+            const formatted = String(val).padStart(2, '0');
+            if (el.textContent !== formatted) {
+                el.textContent = formatted;
+                el.classList.remove('num-pulse');
+                void el.offsetWidth;
+                el.classList.add('num-pulse');
+            }
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                countdownWrapper.classList.add('hidden');
+                newYearBanner.classList.remove('hidden');
+                if (!celebrated) {
+                    celebrated = true;
+                    triggerCelebrationBurst();
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            setVal(cdDays, days);
+            setVal(cdHours, hours);
+            setVal(cdMinutes, minutes);
+            setVal(cdSeconds, seconds);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /* =========================================================
+           5. WEB AUDIO API TET REMIX SYNTHESIZER + MP3 LOADER
+           ========================================================= */
+        let audioCtx = null;
+        let isPlaying = false;
+        let remixTimer = null;
+        let stepIndex = 0;
+        let customAudioEl = null;
+        let usingCustomFile = false;
+
+        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const trackLabel = document.getElementById('trackLabel');
+        const trackStatus = document.getElementById('trackStatus');
+
+        // Pentatonic festive melody notes (Hz)
+        const melodyNotes = [
+            523.25, 587.33, 659.25, 783.99, 659.25, 783.99, 880.00, 783.99,
+            659.25, 587.33, 523.25, 659.25, 587.33, 523.25, 440.00, 523.25
+        ];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playKick(time) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(140, time);
+            osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+            gain.gain.setValueAtTime(0.45, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(time);
+            osc.stop(time + 0.19);
+        }
+
+        function playHiHat(time) {
+            const bufferSize = audioCtx.sampleRate * 0.04;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'highpass';
+            filter.frequency.value = 6500;
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.07, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04);
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(time);
+        }
+
+        function playBell(freq, time) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, time);
+            gain.gain.setValueAtTime(0.14, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.24);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(time);
+            osc.stop(time + 0.25);
+        }
+
+        function startRemix() {
+            if (usingCustomFile && customAudioEl) {
+                customAudioEl.play();
+            } else {
+                initAudioContext();
+                const bpm = 128;
+                const stepMs = (60 / bpm / 2) * 1000;
+                remixTimer = setInterval(() => {
+                    const now = audioCtx.currentTime;
+                    if (stepIndex % 2 === 0) playKick(now);
+                    if (stepIndex % 2 === 1) playHiHat(now);
+                    const note = melodyNotes[stepIndex % melodyNotes.length];
+                    if (stepIndex % 4 !== 3 || Math.random() > 0.3) {
+                        playBell(note, now);
+                    }
+                    stepIndex++;
+                }, stepMs);
+            }
+            isPlaying = true;
+            musicIcon.className = 'fa-solid fa-pause';
+            toggleMusicBtn.classList.add('spin-slow');
+            trackStatus.textContent = 'Đang Phát Sôi Động ♪';
+        }
+
+        function stopRemix() {
+            if (usingCustomFile && customAudioEl) {
+                customAudioEl.pause();
+            }
+            clearInterval(remixTimer);
+            isPlaying = false;
+            musicIcon.className = 'fa-solid fa-play ml-0.5';
+            toggleMusicBtn.classList.remove('spin-slow');
+            trackStatus.textContent = 'Đang Tạm Dừng';
+        }
+
+        toggleMusicBtn.addEventListener('click', () => {
+            if (isPlaying) stopRemix();
+            else startRemix();
+        });
+
+        document.getElementById('toggleUploadPanelBtn').addEventListener('click', () => {
+            document.getElementById('audioUploadPanel').classList.toggle('hidden');
+        });
+
+        document.getElementById('customAudioInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            stopRemix();
+            const url = URL.createObjectURL(file);
+            if (!customAudioEl) {
+                customAudioEl = new Audio();
+                customAudioEl.loop = true;
+            }
+            customAudioEl.src = url;
+            usingCustomFile = true;
+            trackLabel.textContent = file.name.replace(/\.[^/.]+$/, '');
+            document.getElementById('audioUploadPanel').classList.add('hidden');
+            startRemix();
+            showToast('Đã Phát Nhạc TikTok Từ Máy Của Bạn!');
+        });
+
+        /* =========================================================
+           6. WELCOME MODAL & URL SHARED CARD PARSING
+           ========================================================= */
+        const welcomeModal = document.getElementById('welcomeModal');
+        const welcomeForm = document.getElementById('welcomeForm');
+        const visitorNameInput = document.getElementById('visitorNameInput');
+        const cardRecipientName = document.getElementById('cardRecipientName');
+        const cardSenderName = document.getElementById('cardSenderName');
+        const editNameBtn = document.getElementById('editNameBtn');
+
+        // Check URL parameters for shared custom cards
+        const params = new URLSearchParams(window.location.search);
+        const sharedTo = params.get('to');
+        const sharedFrom = params.get('from');
+        const sharedMsg = params.get('msg');
+
+        if (sharedTo) {
+            cardRecipientName.textContent = sharedTo;
+            if (sharedFrom) cardSenderName.textContent = sharedFrom;
+            if (sharedMsg) {
+                document.getElementById('previewMsg').textContent = sharedMsg;
+                document.getElementById('customMsg').value = sharedMsg;
+            }
+            document.getElementById('customTo').value = sharedTo;
+            document.getElementById('previewTo').textContent = sharedTo;
+            if (sharedFrom) {
+                document.getElementById('customFrom').value = sharedFrom;
+                document.getElementById('previewFrom').textContent = sharedFrom;
+            }
+            welcomeModal.classList.add('hidden');
+        }
+
+        welcomeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = visitorNameInput.value.trim();
+            if (!name) return;
+            cardRecipientName.textContent = name;
+            welcomeModal.style.opacity = '0';
+            setTimeout(() => welcomeModal.classList.add('hidden'), 450);
+            triggerCelebrationBurst();
+            if (document.getElementById('autoPlayMusicCheck').checked && !isPlaying) {
+                startRemix();
+            }
+        });
+
+        editNameBtn.addEventListener('click', () => {
+            visitorNameInput.value = cardRecipientName.textContent;
+            welcomeModal.classList.remove('hidden');
+            setTimeout(() => { welcomeModal.style.opacity = '1'; }, 10);
+            visitorNameInput.focus();
+        });
+
+        /* =========================================================
+           7. CUSTOM CARD CREATOR, LIVE PREVIEW & PNG EXPORT
+           ========================================================= */
+        const customTo = document.getElementById('customTo');
+        const customFrom = document.getElementById('customFrom');
+        const customMsg = document.getElementById('customMsg');
+        const previewTo = document.getElementById('previewTo');
+        const previewFrom = document.getElementById('previewFrom');
+        const previewMsg = document.getElementById('previewMsg');
+        const previewCard = document.getElementById('previewCard');
+        let currentTheme = 'red';
+
+        const presets = {
+            family: 'Chúc mừng năm mới 2027! Kính chúc gia đình một năm mới sức khỏe dồi dào, an khang thịnh vượng, vạn sự như ý và luôn ngập tràn tiếng cười hạnh phúc.',
+            friends: 'Năm mới 2027 tới rồi! Chúc bạn tiền đầy túi, tình đầy tim, công việc bứt phá, đi chơi vui hết nấc và lúc nào cũng rạng rỡ, thành công nhé!',
+            colleagues: 'Chúc mừng năm mới 2027! Chúc bạn một năm mới công danh rạng rỡ, dự án nào cũng thắng lớn, sức khỏe bền bỉ và gặt hái thật nhiều thành tựu mới.',
+            lover: 'Cảm ơn em/anh đã đồng hành cùng nhau suốt năm qua. Chúc năm mới 2027 của chúng ta luôn ngập tràn yêu thương, bình an và thật nhiều kỷ niệm đẹp!'
+        };
+
+        function syncPreview() {
+            previewTo.textContent = customTo.value.trim() || 'Bạn Thân Mến';
+            previewFrom.textContent = customFrom.value.trim() || 'Người Gửi';
+            previewMsg.textContent = customMsg.value.trim() || 'Chúc Mừng Năm Mới 2027 An Khang Thịnh Vượng!';
+        }
+
+        [customTo, customFrom, customMsg].forEach(el => el.addEventListener('input', syncPreview));
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                customMsg.value = presets[btn.dataset.preset];
+                syncPreview();
+            });
+        });
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentTheme = btn.dataset.theme;
+                previewCard.className = `theme-${currentTheme} relative w-full rounded-3xl p-8 sm:p-10 border-2 shadow-2xl text-center transition-all duration-300 min-h-[360px] flex flex-col justify-between`;
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('ring-2', 'ring-yellow-400'));
+                btn.classList.add('ring-2', 'ring-yellow-400');
+            });
+        });
+
+        // Copy formatted text
+        document.getElementById('copyTextBtn').addEventListener('click', () => {
+            const text = `🧧 CHÚC MỪNG NĂM MỚI 2027 🧧\n\nKính Gửi : ${previewTo.textContent}\n\n${previewMsg.textContent}\n\nNgười Gửi : ${previewFrom.textContent}`;
+            copyToClipboard(text);
+        });
+
+        // Create shareable URL
+        document.getElementById('shareLinkBtn').addEventListener('click', () => {
+            const url = new URL(window.location.href.split('?')[0]);
+            url.searchParams.set('to', previewTo.textContent);
+            url.searchParams.set('from', previewFrom.textContent);
+            url.searchParams.set('msg', previewMsg.textContent);
+            copyToClipboard(url.toString());
+            showToast('Đã Sao Chép Link Thiệp Để Chia Sẻ!');
+        });
+
+        // Download PNG Card via Canvas
+        document.getElementById('downloadCardBtn').addEventListener('click', () => {
+            const canvas = document.getElementById('exportCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Background Gradient
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            if (currentTheme === 'gold') {
+                grad.addColorStop(0, '#6b4706');
+                grad.addColorStop(1, '#3d2602');
+            } else if (currentTheme === 'pink') {
+                grad.addColorStop(0, '#881b44');
+                grad.addColorStop(1, '#4a0b24');
+            } else {
+                grad.addColorStop(0, '#8e0e16');
+                grad.addColorStop(1, '#4a0408');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Borders
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(24, 24, w - 48, h - 48);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(42, 42, w - 84, h - 84);
+
+            // Header
+            ctx.fillStyle = '#ffd700';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 28px "Be Vietnam Pro", sans-serif';
+            ctx.fillText('✦ CHÚC MỪNG NĂM MỚI 2027 ✦', w / 2, 125);
+
+            // Recipient
+            ctx.font = 'bold 50px "Playfair Display", serif';
+            ctx.fillText(`Kính Gửi : ${previewTo.textContent}`, w / 2, 215);
+
+            // Wrapped message
+            ctx.fillStyle = '#fff8e7';
+            ctx.font = 'italic 32px "Be Vietnam Pro", sans-serif';
+            const words = previewMsg.textContent.split(' ');
+            let line = '';
+            let y = 315;
+            const maxWidth = w - 220;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), w / 2, y);
+                    line = words[n] + ' ';
+                    y += 48;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), w / 2, y);
+
+            // Divider & Sender
+            ctx.strokeStyle = 'rgba(255, 215, 0, 0.4)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(120, h - 165);
+            ctx.lineTo(w - 120, h - 165);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(255, 248, 231, 0.75)';
+            ctx.textAlign = 'left';
+            ctx.font = '24px "Be Vietnam Pro", sans-serif';
+            ctx.fillText('01 / 01 / 2027', 120, h - 98);
+
+            ctx.textAlign = 'right';
+            ctx.font = '20px "Be Vietnam Pro", sans-serif';
+            ctx.fillText('Người Gửi', w - 120, h - 122);
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 54px "Dancing Script", cursive';
+            ctx.fillText(previewFrom.textContent, w - 120, h - 75);
+
+            const link = document.createElement('a');
+            link.download = `Thiep-Tet-2027-${previewTo.textContent.replace(/\s+/g, '-')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Đã Tải Ảnh Thiệp PNG Về Máy!');
+        });
+    </script>
+</body>
+</html>
